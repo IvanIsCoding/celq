@@ -1,0 +1,49 @@
+name: Update flake.lock
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update-flake-lock:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31.11.1
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Update flake.lock
+        run: nix flake update
+
+      - name: Print updated flake.lock
+        run: |
+          echo "=== rustc version in updated nixpkgs ==="
+          RUSTC_VERSION=$(nix eval --raw --inputs-from . nixpkgs#rustc.version 2>/dev/null || echo "unknown")
+          echo "rustc: $RUSTC_VERSION"
+          echo
+          echo "=== git diff flake.lock ==="
+          git diff flake.lock
+          echo
+          echo "=== Updated flake.lock ==="
+          cat flake.lock
+
+          {
+            echo "## Updated \`flake.lock\`"
+            echo
+            echo "- **nixpkgs rustc version:** \`$RUSTC_VERSION\`"
+            echo
+            echo '```json'
+            cat flake.lock
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
