@@ -121,7 +121,6 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.1'
         - 'actions/upload-artifact@v7.0.1'
-        - 'dtolnay/rust-toolchain@1.94'
         - 'dtolnay/rust-toolchain@1.96'
         - 'kylemayes/install-llvm-action@v2.0.9'
         - 'taiki-e/install-action@v2.91.0'
@@ -235,11 +234,6 @@ dependencies:
         commit: 'sha1-ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d'
         owner_id: 1588572
         repo_id: 265601040
-    'dtolnay/rust-toolchain@1.94':
-        ref: '1.94'
-        commit: 'sha1-eecf45b96324731e2a3f6b1c1978aed2ee5e57db'
-        owner_id: 1940490
-        repo_id: 260749683
     'dtolnay/rust-toolchain@1.96':
         ref: '1.96'
         commit: 'sha1-43b13e76e3d4fded9a5cfc740dff602b4c0f0361'

@@ -45,7 +45,7 @@ jobs:
       - name: Setup patched Cargo
         uses: $/.github/actions/setup-patched-cargo
         with:
-          ref: 29ea6fb6a5db279426f4cc4e17aa385f05a0cfbc
+          ref: 356927216a2d746168cf76e5e88cc3f4b58e029d
           target: aarch64-unknown-linux-gnu
           patch-file: .github/reproducibility/patches/cargo-linux-x86_64-metadata.patch
           build-command: zigbuild
@@ -189,9 +189,9 @@ jobs:
       - name: Capture build evidence
         run: |
           export EVIDENCE_HOST='ubuntu-26.04-arm (ARM64)'
-          export EVIDENCE_RUSTC='1.94.1'
-          export EVIDENCE_CARGO='1.94.1 (patched host metadata)'
-          export EVIDENCE_AUXILIARY="zig $(zig version); cargo-zigbuild 0.23.2; cargo-auditable 0.7.5"
+          export EVIDENCE_RUSTC='1.96.1'
+          export EVIDENCE_CARGO='1.96.1 (patched host metadata)'
+          export EVIDENCE_AUXILIARY="zig $(zig version); cargo-zigbuild 0.24.1; cargo-auditable 0.7.7"
           npx -y celq@0.7.1 -n \
             --arg="host:string=$EVIDENCE_HOST" \
             --arg="rustc:string=$EVIDENCE_RUSTC" \

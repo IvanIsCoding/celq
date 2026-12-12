@@ -57,7 +57,7 @@ runs:
       working-directory: cargo-source
       env:
         TARGET: ${{ inputs.target }}
-        CFG_RELEASE: 1.94.1
+        CFG_RELEASE: 1.96.1
         CFG_RELEASE_CHANNEL: stable
       run: cargo build --locked --release --package cargo --bin cargo --features all-static --target "$TARGET"
 
@@ -67,7 +67,7 @@ runs:
       working-directory: cargo-source
       env:
         TARGET: ${{ inputs.target }}
-        CFG_RELEASE: 1.94.1
+        CFG_RELEASE: 1.96.1
         CFG_RELEASE_CHANNEL: stable
       run: cargo zigbuild --locked --release --package cargo --bin cargo --features all-static --target "$TARGET"
 

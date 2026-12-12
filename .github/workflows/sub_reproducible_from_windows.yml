@@ -42,15 +42,15 @@ jobs:
           ref: ${{ inputs.source_ref }}
           persist-credentials: false
 
-      - name: Install Rust 1.94.1 with Windows ARM64 target
-        uses: dtolnay/rust-toolchain@1.94
+      - name: Install Rust 1.96.1 with Windows ARM64 target
+        uses: dtolnay/rust-toolchain@1.96
         with:
           targets: aarch64-pc-windows-msvc
 
       - name: Setup patched Cargo
         uses: $/.github/actions/setup-patched-cargo
         with:
-          ref: 29ea6fb6a5db279426f4cc4e17aa385f05a0cfbc
+          ref: 356927216a2d746168cf76e5e88cc3f4b58e029d
           target: aarch64-pc-windows-msvc
           patch-file: .github/reproducibility/patches/cargo-windows-x86_64-metadata.patch
         env:
@@ -122,7 +122,7 @@ jobs:
       - name: Select native Windows ARM64 Rust host
         run: |
           rustup set default-host aarch64-pc-windows-msvc
-          echo "RUSTUP_TOOLCHAIN=1.94.1-aarch64-pc-windows-msvc" >> "$GITHUB_ENV"
+          echo "RUSTUP_TOOLCHAIN=1.96.1-aarch64-pc-windows-msvc" >> "$GITHUB_ENV"
 
       - uses: actions/checkout@v7.0.1
         with:
@@ -185,9 +185,9 @@ jobs:
       - name: Capture build evidence
         run: |
           export EVIDENCE_HOST='windows-11-vs2026-arm (ARM64)'
-          export EVIDENCE_RUSTC='1.94.1'
-          export EVIDENCE_CARGO='1.94.1 (patched host metadata)'
-          export EVIDENCE_AUXILIARY='cargo-xwin 0.23.1; cargo-auditable 0.7.5; LLVM 21.1.8; MSVC 17; SDK 10.0.26100; CRT 14.44.17.14'
+          export EVIDENCE_RUSTC='1.96.1'
+          export EVIDENCE_CARGO='1.96.1 (patched host metadata)'
+          export EVIDENCE_AUXILIARY='cargo-xwin 0.23.1; cargo-auditable 0.7.7; LLVM 21.1.8; MSVC 17; SDK 10.0.26100; CRT 14.44.17.14'
           npx -y celq@0.7.1 -n \
             --arg="host:string=$EVIDENCE_HOST" \
             --arg="rustc:string=$EVIDENCE_RUSTC" \

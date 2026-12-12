@@ -39,7 +39,7 @@ jobs:
           echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
 
       - name: Download tool sources
-        run: cargo clone cargo-zigbuild@0.23.2 cargo-auditable@0.7.5 -- freebsd-tool-sources/
+        run: cargo clone cargo-zigbuild@0.24.1 cargo-auditable@0.7.7 -- freebsd-tool-sources/
 
       - name: Cross-compile cargo-zigbuild
         run: |

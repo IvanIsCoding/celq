@@ -96,35 +96,35 @@ jobs:
             build_workflow: .github/workflows/sub_reproducible_from_linux.yml
             build_command: cargo auditable zigbuild --locked --release
             release_host: ubuntu-26.04 (X64)
-            release_tools: rustc/cargo 1.94.1; Zig 0.15.2; cargo-zigbuild 0.23.2; cargo-auditable 0.7.5
+            release_tools: rustc/cargo 1.96.1; Zig 0.17.1; cargo-zigbuild 0.24.1; cargo-auditable 0.7.7
           - archive: celq-linux-x86_64-musl.tar.gz
             artifact: reproducible-linux-x86_64-musl-ubuntu-26.04-arm
             target: x86_64-unknown-linux-musl
             build_workflow: .github/workflows/sub_reproducible_from_linux.yml
             build_command: cargo auditable zigbuild --locked --release
             release_host: ubuntu-26.04 (X64)
-            release_tools: rustc/cargo 1.94.1; Zig 0.15.2; cargo-zigbuild 0.23.2; cargo-auditable 0.7.5
+            release_tools: rustc/cargo 1.96.1; Zig 0.17.1; cargo-zigbuild 0.24.1; cargo-auditable 0.7.7
           - archive: celq-linux-aarch64-gnu.tar.gz
             artifact: reproducible-linux-aarch64-gnu-freebsd-15.1-x86_64
             target: aarch64-unknown-linux-gnu.2.31
             build_workflow: .github/workflows/sub_reproducible_from_freebsd.yml
             build_command: cargo auditable zigbuild --locked --release
             release_host: ubuntu-26.04 (X64)
-            release_tools: rustc/cargo 1.94.1; Zig 0.15.2; cargo-zigbuild 0.23.2; cargo-auditable 0.7.5
+            release_tools: rustc/cargo 1.96.1; Zig 0.17.1; cargo-zigbuild 0.24.1; cargo-auditable 0.7.7
           - archive: celq-linux-aarch64-musl.tar.gz
             artifact: reproducible-linux-aarch64-musl-freebsd-15.1-x86_64
             target: aarch64-unknown-linux-musl
             build_workflow: .github/workflows/sub_reproducible_from_freebsd.yml
             build_command: cargo auditable zigbuild --locked --release
             release_host: ubuntu-26.04 (X64)
-            release_tools: rustc/cargo 1.94.1; Zig 0.15.2; cargo-zigbuild 0.23.2; cargo-auditable 0.7.5
+            release_tools: rustc/cargo 1.96.1; Zig 0.17.1; cargo-zigbuild 0.24.1; cargo-auditable 0.7.7
           - archive: celq-windows-x86_64.zip
             artifact: reproducible-windows-x86_64-windows-11-vs2026-arm
             target: x86_64-pc-windows-msvc
             build_workflow: .github/workflows/sub_reproducible_from_windows.yml
             build_command: cargo auditable xwin build --locked --release
             release_host: windows-2025 (X64)
-            release_tools: rustc/cargo 1.94.1; cargo-xwin 0.23.1; cargo-auditable 0.7.5; LLVM 21.1.8; MSVC 17; SDK 10.0.26100; CRT 14.44.17.14
+            release_tools: rustc/cargo 1.96.1; cargo-xwin 0.23.1; cargo-auditable 0.7.7; LLVM 21.1.8; MSVC 17; SDK 10.0.26100; CRT 14.44.17.14
     steps:
       - name: Check out attestation workflow
         uses: actions/checkout@v7.0.1

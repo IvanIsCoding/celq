@@ -40,7 +40,7 @@ jobs:
       - name: Setup patched Cargo
         uses: $/.github/actions/setup-patched-cargo
         with:
-          ref: 29ea6fb6a5db279426f4cc4e17aa385f05a0cfbc
+          ref: 356927216a2d746168cf76e5e88cc3f4b58e029d
           target: x86_64-unknown-freebsd
           patch-file: .github/reproducibility/patches/cargo-linux-x86_64-metadata.patch
           build-command: zigbuild
@@ -103,11 +103,11 @@ jobs:
           prepare: |
             set -eu
             pkg install -y ca_root_nss git sysutils/mise devel/rustup-init archivers/gtar archivers/gzip
-            mise use --global zig@0.15.2
+            mise use --global zig@0.17.1
 
-            rustup-init -y --profile minimal --default-toolchain 1.94.1
+            rustup-init -y --profile minimal --default-toolchain 1.96.1
             . "$HOME/.cargo/env"
-            rustup component add rust-src --toolchain 1.94.1
+            rustup component add rust-src --toolchain 1.96.1
 
           run: |
             set -eu
@@ -117,9 +117,9 @@ jobs:
             mkdir -p /home/runner/.cargo/bin
             install -m 755 freebsd-tools/cargo-auditable /home/runner/.cargo/bin/
             export PATH="/home/runner/.cargo/bin:$PATH"
-            test "$(mise exec -- zig version)" = 0.15.2
-            rustup target add --toolchain 1.94.1 "$TARGET"
-            export RUSTUP_TOOLCHAIN=1.94.1
+            test "$(mise exec -- zig version)" = 0.17.1
+            rustup target add --toolchain 1.96.1 "$TARGET"
+            export RUSTUP_TOOLCHAIN=1.96.1
             export CARGO_TERM_COLOR=always TZ=UTC LC_ALL=C SOURCE_DATE_EPOCH
             RUST_SYSROOT=$(rustc --print sysroot)
             export RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=${RUST_SYSROOT}=/rust-toolchain --remap-path-prefix=${ROOT}=/src"
@@ -138,9 +138,9 @@ jobs:
             mv artifacts/celq.tar.gz artifacts/archive
 
             export EVIDENCE_HOST='FreeBSD 15.1 VM (x86_64) on ubuntu-26.04'
-            export EVIDENCE_RUSTC='1.94.1'
-            export EVIDENCE_CARGO='1.94.1 (patched host metadata)'
-            export EVIDENCE_AUXILIARY="zig $(mise exec -- zig version); cargo-zigbuild 0.23.2; cargo-auditable 0.7.5; celq 0.7.1"
+            export EVIDENCE_RUSTC='1.96.1'
+            export EVIDENCE_CARGO='1.96.1 (patched host metadata)'
+            export EVIDENCE_AUXILIARY="zig $(mise exec -- zig version); cargo-zigbuild 0.24.1; cargo-auditable 0.7.7; celq 0.7.1"
             mise exec --yes github:IvanIsCoding/celq@0.7.1 -- celq -n \
               --arg="host:string=$EVIDENCE_HOST" \
               --arg="rustc:string=$EVIDENCE_RUSTC" \
