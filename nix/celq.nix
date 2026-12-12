@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "celq";
-  version = "0.8.0";
+  version = "0.9.0";
 
   # Fetch from crates.io
   src = fetchCrate {
     pname = finalAttrs.pname;
     version = finalAttrs.version;
     registryDl = "https://static.crates.io/crates";
-    sha256 = "sha256-Kn2zeTzXp1Vfm+5gG/9usHRTzjIKbbLUsBo1C43j9kA=";
+    sha256 = "sha256-TVSdp+wmEj1HA4HCS+Den/IQznfJ6GN5irFNqaOdXOE=";
   };
 
-  cargoHash = "sha256-oznTN32FeF5vdDtBRjiSaL9mGZx8oNCLk5e0uHWPqMc=";
+  cargoHash = "sha256-1/V6nQR+oXNJAkfYAG4siscU1cK7J9X+KyyEynO1TrY=";
 
   nativeInstallCheckInputs = [
     versionCheckHook
