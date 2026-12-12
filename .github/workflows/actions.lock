@@ -237,17 +237,17 @@ dependencies:
         repo_id: 265601040
     'dtolnay/rust-toolchain@1.94':
         ref: '1.94'
-        commit: 'sha1-2d81d658c8c4093152107cdb91c1e9545a9f992c'
+        commit: 'sha1-eecf45b96324731e2a3f6b1c1978aed2ee5e57db'
         owner_id: 1940490
         repo_id: 260749683
     'dtolnay/rust-toolchain@1.96':
         ref: '1.96'
-        commit: 'sha1-083fe80ad9eef062785971a2d47135b1f499d5e1'
+        commit: 'sha1-43b13e76e3d4fded9a5cfc740dff602b4c0f0361'
         owner_id: 1940490
         repo_id: 260749683
     'dtolnay/rust-toolchain@stable':
         ref: 'stable'
-        commit: 'sha1-39008827e6b4319a349e9a42dfc90579dd25f1ca'
+        commit: 'sha1-e3de266d830a87de7ef0d2a8fd0427848d6e58f1'
         owner_id: 1940490
         repo_id: 260749683
     'get-celq/celq-action@main':
