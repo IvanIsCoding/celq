@@ -76,17 +76,9 @@ jobs:
       runner: windows-11-vs2026-arm
       use_cache: false
 
-  macos:
-    name: Rebuild from Intel macOS
-    needs: resolve_tag
-    uses: $/.github/workflows/sub_reproducible_from_mac.yml
-    with:
-      source_ref: ${{ needs.resolve_tag.outputs.commit }}
-      runner: macos-15-intel
-
   attest:
     name: Attest ${{ matrix.archive }}
-    needs: [resolve_tag, linux, freebsd, windows, macos]
+    needs: [resolve_tag, linux, freebsd, windows]
     if: ${{ !cancelled() && needs.resolve_tag.result == 'success' }}
     runs-on: ubuntu-26.04
     permissions:
@@ -133,13 +125,6 @@ jobs:
             build_command: cargo auditable xwin build --locked --release
             release_host: windows-2025 (X64)
             release_tools: rustc/cargo 1.94.1; cargo-xwin 0.23.1; cargo-auditable 0.7.5; LLVM 21.1.8; MSVC 17; SDK 10.0.26100; CRT 14.44.17.14
-          - archive: celq-macos-aarch64.tar.gz
-            artifact: reproducible-macos-aarch64-macos-15-intel
-            target: aarch64-apple-darwin
-            build_workflow: .github/workflows/sub_reproducible_from_mac.yml
-            build_command: cargo auditable build --locked --release
-            release_host: macos-15 (ARM64)
-            release_tools: rustc/cargo 1.94.1; cargo-auditable 0.7.5; Xcode 16.4; macOS SDK 15.5
     steps:
       - name: Check out attestation workflow
         uses: actions/checkout@v7.0.1

@@ -116,12 +116,6 @@ workflows:
         - 'dtolnay/rust-toolchain@1.96'
         - 'jdx/mise-action@v4.3.0'
         - 'taiki-e/install-action@v2.90.8'
-    '.github/workflows/sub_reproducible_from_mac.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'actions/download-artifact@v8.0.1'
-        - 'actions/upload-artifact@v7.0.1'
-        - 'dtolnay/rust-toolchain@1.94'
-        - 'taiki-e/install-action@v2.90.8'
     '.github/workflows/sub_reproducible_from_windows.yml':
         - 'actions/cache@v5.0.5'
         - 'actions/checkout@v7.0.1'
