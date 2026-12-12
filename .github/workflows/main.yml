@@ -274,6 +274,7 @@ jobs:
         if: matrix.target == 'aarch64-unknown-freebsd'
         run: |
           RUSTC_BOOTSTRAP=1 RUSTFLAGS="-Z unstable-options -C panic=immediate-abort" cargo auditable zigbuild \
+          --locked \
           --target aarch64-unknown-freebsd \
           -Z build-std=std,panic_abort
 

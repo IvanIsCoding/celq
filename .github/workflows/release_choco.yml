@@ -10,7 +10,12 @@ permissions:
   contents: read
 
 jobs:
+  wait-for-sha256sums:
+    name: Wait for GitHub Release SHA256SUMS
+    uses: $/.github/workflows/release_sub_wait_for_sha256sums.yml
+
   release-chocolatey:
+    needs: [wait-for-sha256sums]
     runs-on: windows-2025
     environment: chocolatey_release
     permissions:

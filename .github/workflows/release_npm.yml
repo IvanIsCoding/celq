@@ -12,8 +12,13 @@ permissions:
   contents: read
 
 jobs:
+  wait-for-sha256sums:
+    name: Wait for GitHub Release SHA256SUMS
+    uses: $/.github/workflows/release_sub_wait_for_sha256sums.yml
+
   publish-npm-binaries:
     name: Publish NPM packages
+    needs: [wait-for-sha256sums]
     runs-on: ubuntu-26.04
     environment: npm_release
     permissions:

@@ -1,0 +1,28 @@
+name: Wait for GitHub Release SHA256SUMS (Release Subworkflow)
+
+on:
+  workflow_call:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  wait:
+    name: Wait for SHA256SUMS
+    runs-on: ubuntu-26.04
+    timeout-minutes: 65
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Poll GitHub Release for SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/wait-for-sha256sums.py

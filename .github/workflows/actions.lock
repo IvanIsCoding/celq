@@ -64,6 +64,8 @@ workflows:
         - 'get-celq/celq-action@main'
     '.github/workflows/release_sub_scoop.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/release_sub_wait_for_sha256sums.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/sub_audit_cross_compiled_binaries.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.1'
