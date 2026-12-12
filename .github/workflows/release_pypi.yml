@@ -2,6 +2,9 @@ name: Release to PyPI
 
 on:
   workflow_dispatch:  # Manual trigger only
+  push:
+    tags:
+      - "v[0-9]*"      # Trigger on version tags like v1.0.0
 
 permissions:
   contents: read
@@ -18,7 +21,40 @@ jobs:
       fail-fast: false
       matrix:
         build:
-          # Temporary hotfix: only publish the 3 wheels that failed/cancelled in v0.9.0.
+          # setup-maturin and uvx both use Zig 0.17.1 for Linux wheels.
+          - {
+              NAME: linux-x64,
+              OS: ubuntu-26.04,
+              TARGET: x86_64-unknown-linux-gnu,
+              MANYLINUX: manylinux_2_31,
+              ZIG: 0.17.1,
+            }
+          - {
+              NAME: linux-x64,
+              OS: ubuntu-26.04,
+              TARGET: x86_64-unknown-linux-musl,
+              ZIG: 0.17.1,
+            }
+          - {
+              NAME: linux-arm64,
+              OS: ubuntu-26.04-arm,
+              TARGET: aarch64-unknown-linux-gnu,
+              MANYLINUX: manylinux_2_31,
+              ZIG: 0.17.1,
+            }
+          - {
+              NAME: linux-riscv64,
+              OS: ubuntu-26.04,
+              TARGET: riscv64gc-unknown-linux-gnu,
+              MANYLINUX: manylinux_2_31,
+              ZIG: 0.17.1,
+            }
+          - {
+              NAME: linux-riscv64,
+              OS: ubuntu-26.04,
+              TARGET: riscv64gc-unknown-linux-musl,
+              ZIG: 0.17.1,
+            }
           - {
               NAME: linux-ppc64le,
               OS: ubuntu-26.04,
@@ -26,6 +62,13 @@ jobs:
               MANYLINUX: manylinux_2_34,
               ZIG: 0.17.1,
             }
+          - {
+              NAME: linux-ppc64le,
+              OS: ubuntu-26.04,
+              TARGET: powerpc64le-unknown-linux-musl,
+              ZIG: 0.17.1,
+            }
+          # LLVM 21.1.8's Linux lld-link requires libxml2.so.2 (absent on ubuntu-26.04).
           - {
               NAME: win32-x64-msvc,
               OS: ubuntu-24.04,
@@ -35,6 +78,22 @@ jobs:
               NAME: win32-arm64-msvc,
               OS: ubuntu-24.04,
               TARGET: aarch64-pc-windows-msvc,
+            }
+          - {
+              NAME: darwin-arm64,
+              OS: macos-15,
+              TARGET: aarch64-apple-darwin,
+            }
+          - {
+              NAME: darwin-x64,
+              OS: macos-15,
+              TARGET: x86_64-apple-darwin,
+            }
+          - {
+              NAME: linux-arm64,
+              OS: ubuntu-26.04-arm,
+              TARGET: aarch64-unknown-linux-musl,
+              ZIG: 0.17.1,
             }
     steps:
       - name: Checkout
@@ -109,3 +168,29 @@ jobs:
 
       - name: Publish wheels to PyPI
         run: uv publish --trusted-publishing always pypi/dist/*.whl
+
+  publish-source:
+    name: Publish source distribution
+    runs-on: ubuntu-26.04
+    environment: pypi_release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7.6.0
+        with:
+          version: "0.9.22"
+          enable-cache: false
+
+      - name: Build source distribution
+        working-directory: pypi
+        run: uv build --sdist --out-dir dist
+
+      - name: Publish source distribution to PyPI
+        run: uv publish --trusted-publishing always pypi/dist/*.tar.gz
