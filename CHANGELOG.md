@@ -1,6 +1,16 @@
 Changelog
 =========
 
+[v0.9.0](https://github.com/IvanIsCoding/celq/releases/tag/v0.9.0) - 2026-12-11
+------------------------------------------------------------------------
+
+### Miscellaneous
+
+* Bumped the CEL interpreter (`cel` -> 0.16.1).
+* Bumped the YAML parser (`serde-saphyr` -> 3.0.0), TOML parser (`toml` -> 1.2.3), JSON parser (`serde_json` -> 1.0.157), and JSON5 parser (`json5` -> 1.3.8).
+* Raised the MSRV to Rust 1.96.
+* Raised the minimum supported glibc version for pre-built Linux GNU binaries to 2.31.
+
 [v0.8.0](https://github.com/IvanIsCoding/celq/releases/tag/v0.8.0) - 2026-11-08
 ------------------------------------------------------------------------
 
