@@ -30,6 +30,7 @@ runs:
           src
           crates
           credential
+          third-party
           benches/benchsuite
           benches/capture
 
